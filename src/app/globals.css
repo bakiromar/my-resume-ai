@@ -1,3 +1,4 @@
+/* Tailwind v4 entrypoint + dark-mode variant configuration. */
 @import "tailwindcss";
 @custom-variant dark (&&:where(.dark, .dark *));
 

@@ -11,11 +11,13 @@ export default async function LocaleLayout({
 }) {
   const {locale} = await params;
 
+  // Tell next-intl what locale this request is rendering under (RSC / streaming safe).
   setRequestLocale(locale);
 
   const messages = await getMessages();
 
   return (
+    // Switch text direction automatically for Arabic.
     <div dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <NextIntlClientProvider locale={locale} messages={messages}>
         {children}

@@ -20,6 +20,7 @@ export default function AskMyResume() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Clear previous state before starting a new request (keeps UI consistent).
     setError(null);
     setAnswer(null);
     setSources([]);
@@ -30,6 +31,7 @@ export default function AskMyResume() {
 
     setLoading(true);
     try {
+      // Keep the request minimal; locale is used server-side for language + resume selection.
       const res = await fetch('/api/ask', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -60,6 +62,7 @@ export default function AskMyResume() {
   return (
     <>
       {!open && (
+        // Floating entry point; expands into a small "chat" panel.
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -116,6 +119,7 @@ export default function AskMyResume() {
             {sources.length > 0 && (
               <div className="mt-4">
                 <h3 className="text-sm font-semibold text-black dark:text-zinc-50">Sources</h3>
+                {/* Show the exact snippets used for the answer so users can verify/cross-check. */}
                 <ul className="mt-2 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
                   {sources.slice(0, 3).map((s) => (
                     <li

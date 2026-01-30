@@ -11,6 +11,7 @@ export type PinnedRepo = {
 };
 
 export async function fetchPinnedReposWithReadme(username: string): Promise<PinnedRepo[]> {
+  // Include a version suffix so you can invalidate cache when the response shape changes.
   const cacheKey = `github:pinned:${username}:v1`;
 
   // Best-effort cache: if KV isn't configured locally or errors, we still fetch from GitHub.
@@ -21,6 +22,7 @@ export async function fetchPinnedReposWithReadme(username: string): Promise<Pinn
     // ignore cache errors
   }
 
+  // Server-only secret; never expose this token to the client.
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error('Missing GITHUB_TOKEN');
 

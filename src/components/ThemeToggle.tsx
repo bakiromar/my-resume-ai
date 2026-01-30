@@ -10,6 +10,7 @@ export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+  // Avoid hydration mismatch: `systemTheme` is only reliable after mount.
   if (!mounted) return null;
 
   const current = theme === 'system' ? systemTheme : theme;

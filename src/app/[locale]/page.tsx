@@ -5,6 +5,7 @@ import { getResume } from "@/lib/resume";
 import AskMyResume from "@/components/AskMyResume";
 
 export default async function Home({params}: {params: Promise<{locale: 'en' | 'ar'}>}) {
+  // Server component: loads translations + resume data on the server for fast first paint.
   const t = await getTranslations();
   const {locale} = await params;
   const resume = await getResume(locale);
@@ -15,6 +16,7 @@ export default async function Home({params}: {params: Promise<{locale: 'en' | 'a
           <LocaleSwitcher />
           <ThemeToggle />
         </div>
+        {/* Client-side widget that calls the /api/ask route. */}
         <AskMyResume />
         <section className="w-full">
           <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-zinc-50">

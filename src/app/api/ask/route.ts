@@ -4,12 +4,14 @@ import OpenAI from 'openai';
 import {Mistral} from '@mistralai/mistralai';
 import {fetchPinnedReposWithReadme} from '@/lib/github';
 
+// Initialize clients once per runtime (Next.js may reuse the module between requests).
 const openai = new OpenAI({apiKey: process.env.OPENAI_API_KEY});
 const mistral = new Mistral({apiKey: process.env.MISTRAL_API_KEY});
 
 type Source = {title: string; chunkId: string; text: string};
 
 function tokenize(q: string) {
+  // Lightweight keyword extraction: normalize, split, drop stopwords, keep informative terms.
   const stop = new Set([
     // English
     'what','which','who','where','when','why','how',
@@ -30,6 +32,8 @@ function tokenize(q: string) {
 }
 
 function scoreText(text: string, terms: string[], weight = 1) {
+  // Very simple scoring: count substring occurrences of each term.
+  // (Good enough for small corpora; avoids adding a full search index.)
   const hay = text.toLowerCase();
   let score = 0;
   for (const term of terms) {
@@ -41,6 +45,7 @@ function scoreText(text: string, terms: string[], weight = 1) {
 
 export async function POST(req: Request) {
   try {
+    // Validate request shape defensively (avoid throwing on bad JSON / types).
     const body = (await req.json().catch(() => null)) as
       | null
       | {query?: unknown; locale?: unknown};
@@ -114,6 +119,7 @@ export async function POST(req: Request) {
     }
 
     // GitHub pinned repos + README
+    // Enrich answers with project context (READMEs), but keep resume weighted higher.
     const pinned = await fetchPinnedReposWithReadme('bakiromar');
 
     for (const repo of pinned) {
@@ -126,6 +132,7 @@ export async function POST(req: Request) {
 
       const readme = (repo.readmeText || '').replace(/\r/g, '');
       for (let i = 0; i < readme.length; i += 800) {
+        // Chunk README to keep prompt sizes bounded and to attribute citations to a stable chunkId.
         const chunk = readme.slice(i, i + 800).trim();
         if (!chunk) continue;
 
@@ -145,6 +152,7 @@ export async function POST(req: Request) {
       })
       .filter((s) => s.score > 0)
       .sort((a, b) => b.score - a.score)
+      // Keep the prompt small: we only ask the model to cite up to 3 sources.
       .slice(0, 3);
 
     const sources = ranked.map(({title, chunkId, text}) => ({
@@ -154,90 +162,92 @@ export async function POST(req: Request) {
     }));
 
     if (sources.length === 0) {
-        const answer =
-          locale === 'ar'
-            ? 'لم أجد تطابقًا واضحًا في السيرة الذاتية. جرّب صياغة سؤال مختلف أو استخدم كلمات مفتاحية أدق.'
-            : "I couldn't find a clear match in the resume. Try rephrasing with more specific keywords.";
-      
-        return NextResponse.json({answer, sources});
-      }
-      
-      const context = sources
-        .map((s, i) => `SOURCE ${i + 1}\nTitle: ${s.title}\nChunkId: ${s.chunkId}\nText: ${s.text}`)
-        .join('\n\n');
-      
-        let answer = '';
+      // No matching snippets: return a helpful, non-hallucinated response.
+      const answer =
+        locale === 'ar'
+          ? 'لم أجد تطابقًا واضحًا في السيرة الذاتية. جرّب صياغة سؤال مختلف أو استخدم كلمات مفتاحية أدق.'
+          : "I couldn't find a clear match in the resume. Try rephrasing with more specific keywords.";
 
-        try {
-          const completion = await openai.chat.completions.create({
-            model: 'gpt-4o-mini',
-            temperature: 0.2,
-            messages: [
-              {
-                role: 'system',
-                content:
-                  locale === 'ar'
-                    ? [
-                        'أنت مساعد لسيرة ذاتية. أجب باستخدام المصادر فقط.',
-                        'اذكر المراجع باستخدام [1] و[2] و[3] حسب SOURCE 1/2/3.',
-                        'إذا لم تكن الإجابة موجودة في المصادر، قل: "لا أملك معلومات كافية من السيرة الذاتية للإجابة على ذلك."',
-                        'لا تخترع حقائق.',
-                        'أجب بالعربية.'
-                      ].join('\n')
-                    : [
-                        'You are a resume assistant. Answer using ONLY the SOURCES provided.',
-                        'Cite sources using [1], [2], [3] corresponding to SOURCE 1/2/3.',
-                        'If the answer is not in the sources, say: "I don’t have enough information from the resume to answer that."',
-                        'Do not invent facts.',
-                        'Answer in English.'
-                      ].join('\n')
-              },
-              {role: 'user', content: `QUESTION:\n${query}\n\nSOURCES:\n${context}`}
-            ]
-          });
-        
-          answer = completion.choices[0]?.message?.content?.trim() || '';
-        } catch {
-          const completion = await mistral.chat.complete({
-            model: 'mistral-small-latest',
-            temperature: 0.2,
-            messages: [
-              {
-                role: 'system',
-                content:
-                  locale === 'ar'
-                    ? [
-                        'أنت مساعد لسيرة ذاتية. أجب باستخدام المصادر فقط.',
-                        'اذكر المراجع باستخدام [1] و[2] و[3] حسب SOURCE 1/2/3.',
-                        'إذا لم تكن الإجابة موجودة في المصادر، قل: "لا أملك معلومات كافية من السيرة الذاتية للإجابة على ذلك."',
-                        'لا تخترع حقائق.',
-                        'أجب بالعربية.'
-                      ].join('\n')
-                    : [
-                        'You are a resume assistant. Answer using ONLY the SOURCES provided.',
-                        'Cite sources using [1], [2], [3] corresponding to SOURCE 1/2/3.',
-                        'If the answer is not in the sources, say: "I don’t have enough information from the resume to answer that."',
-                        'Do not invent facts.',
-                        'Answer in English.'
-                      ].join('\n')
-              },
-              {role: 'user', content: `QUESTION:\n${query}\n\nSOURCES:\n${context}`}
-            ]
-          });
-        
-          const content = completion.choices?.[0]?.message?.content;
-          answer =
-            typeof content === 'string'
-              ? content.trim()
-              : Array.isArray(content)
-                ? content
-                    .map((c: any) => (typeof c?.text === 'string' ? c.text : ''))
-                    .join('')
-                    .trim()
-                : '';
-        }
-        
-        return NextResponse.json({answer, sources});
+      return NextResponse.json({answer, sources});
+    }
+
+    const context = sources
+      .map((s, i) => `SOURCE ${i + 1}\nTitle: ${s.title}\nChunkId: ${s.chunkId}\nText: ${s.text}`)
+      .join('\n\n');
+
+    let answer = '';
+
+    // Primary model (OpenAI), with a fallback (Mistral) so the feature still works if one provider fails.
+    try {
+      const completion = await openai.chat.completions.create({
+        model: 'gpt-4o-mini',
+        temperature: 0.2,
+        messages: [
+          {
+            role: 'system',
+            content:
+              locale === 'ar'
+                ? [
+                    'أنت مساعد لسيرة ذاتية. أجب باستخدام المصادر فقط.',
+                    'اذكر المراجع باستخدام [1] و[2] و[3] حسب SOURCE 1/2/3.',
+                    'إذا لم تكن الإجابة موجودة في المصادر، قل: "لا أملك معلومات كافية من السيرة الذاتية للإجابة على ذلك."',
+                    'لا تخترع حقائق.',
+                    'أجب بالعربية.'
+                  ].join('\n')
+                : [
+                    'You are a resume assistant. Answer using ONLY the SOURCES provided.',
+                    'Cite sources using [1], [2], [3] corresponding to SOURCE 1/2/3.',
+                    'If the answer is not in the sources, say: "I don’t have enough information from the resume to answer that."',
+                    'Do not invent facts.',
+                    'Answer in English.'
+                  ].join('\n')
+          },
+          {role: 'user', content: `QUESTION:\n${query}\n\nSOURCES:\n${context}`}
+        ]
+      });
+
+      answer = completion.choices[0]?.message?.content?.trim() || '';
+    } catch {
+      const completion = await mistral.chat.complete({
+        model: 'mistral-small-latest',
+        temperature: 0.2,
+        messages: [
+          {
+            role: 'system',
+            content:
+              locale === 'ar'
+                ? [
+                    'أنت مساعد لسيرة ذاتية. أجب باستخدام المصادر فقط.',
+                    'اذكر المراجع باستخدام [1] و[2] و[3] حسب SOURCE 1/2/3.',
+                    'إذا لم تكن الإجابة موجودة في المصادر، قل: "لا أملك معلومات كافية من السيرة الذاتية للإجابة على ذلك."',
+                    'لا تخترع حقائق.',
+                    'أجب بالعربية.'
+                  ].join('\n')
+                : [
+                    'You are a resume assistant. Answer using ONLY the SOURCES provided.',
+                    'Cite sources using [1], [2], [3] corresponding to SOURCE 1/2/3.',
+                    'If the answer is not in the sources, say: "I don’t have enough information from the resume to answer that."',
+                    'Do not invent facts.',
+                    'Answer in English.'
+                  ].join('\n')
+          },
+          {role: 'user', content: `QUESTION:\n${query}\n\nSOURCES:\n${context}`}
+        ]
+      });
+
+      const content = completion.choices?.[0]?.message?.content;
+      answer =
+        typeof content === 'string'
+          ? content.trim()
+          : Array.isArray(content)
+            ? content
+                .map((c: any) => (typeof c?.text === 'string' ? c.text : ''))
+                .join('')
+                .trim()
+            : '';
+    }
+
+    return NextResponse.json({answer, sources});
   } catch {
     return NextResponse.json({error: 'Bad request'}, {status: 400});
   }

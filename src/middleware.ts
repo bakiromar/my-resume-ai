@@ -6,5 +6,6 @@ export default createMiddleware({
 });
 
 export const config = {
+  // Apply locale routing to "pages", but skip API routes, Next internals, and static files.
   matcher: ['/((?!api|_next|.*\\..*).*)']
 };
