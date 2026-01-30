@@ -1,0 +1,85 @@
+{
+    "basics": {
+      "name": "بكر الحُميميدي",
+      "location": "فانكوفر، كندا",
+      "email": "bakr.alhu@gmail.com",
+      "phone": "(604) 446-2882",
+      "website": "https://bakrtechworld.com",
+      "linkedin": "https://linkedin.com/in/bakralhumaimidi"
+    },
+    "summary": [
+        "مدير نظم الحوسبة والدعم الرئيسي مع 5+ سنوات من خبرة في عمليات المساعدة المكتبية، دعم نقاط نهاية الويندوز، وإدارة ميكروسوفت 365/أديرنت ديريكتوري."
+    ],
+    "experience": [
+        {
+            "company": "Stockhouse Publishing",
+            "location": "فانكوفر، كندا",
+            "title": "مسؤول أنظمة تقنية المعلومات / قائد العمليات",
+            "start": "2024-03",
+            "end": "حتى الآن",
+            "bullets": [
+            "العمليات اليومية: الإشراف على استقبال وتوجيه تذاكر الدعم، موازنة الأحمال، وتحديد توقعات الاستجابة/الحل وفق SLAs مع التدخل في الحوادث المعقدة.",
+            "التدريب والجودة: تنظيم لقاءات سريعة وجلسات مرافقة (Shadowing)، مراجعة ملاحظات التذاكر وتواصل العملاء، ونشر KB/SOPs لرفع الاتساق وتقليل إعادة فتح التذاكر.",
+            "التصعيدات: العمل كنقطة التصعيد الأولى لمشاكل Windows وM365/AD وVPN والطباعة والوصول لتطبيقات SaaS، والتنسيق مع فرق البنية/التطبيقات للحلول المشتركة.",
+            "العمليات والإجراءات: إعداد سياسات وإجراءات وأفضل ممارسات الدعم (قوالب الاستقبال، مصفوفة الأولويات، تسليم المناوبات) وتحسين نظافة طابور التذاكر.",
+            "التقارير: تتبع مؤشرات الأداء (وقت الاستجابة، وقت الحل، التراكم، FCR) وتلخيص الاتجاهات واقتراح تدريب/تحسينات بناءً على الأنماط.",
+            "دورة الحياة: تنسيق onboarding/offboarding (حسابات، مجموعات، MFA، أجهزة) وإدارة جرد الأصول وتخصيص التراخيص بالتنسيق مع المالية/المشتريات.",
+            "الأمن والامتثال: تطبيق سياسات أساسية وMFA/Conditional Access وإرشادات التعامل مع البيانات، وضمان الالتزام بمسارات الموافقات."
+            ]
+        },
+        {
+            "company": "Asurion",
+            "location": "فانكوفر، كندا",
+            "title": "فني خدمة أول (مُرشد)",
+            "start": "2021-03",
+            "end": "2023-12",
+            "bullets": [
+            "حل مشكلات متقدمة في Windows وM365، وإرشاد الفنيين الجدد في التشخيص والتوثيق، والمساهمة في استقرار SLAs خلال فترات الضغط العالي.",
+            "كتابة أدلة سريعة للحوادث المتكررة (Outlook/Teams/الطباعة/الشبكة) وتقديم تدريبات قصيرة للمستخدمين لتقليل تكرار التذاكر."
+            ]
+        },
+        {
+            "company": "Omnify Digital",
+            "location": "فانكوفر، كندا",
+            "title": "أخصائي تقنية معلومات / مطور ويب",
+            "start": "2018-03",
+            "end": "2021-01",
+            "bullets": [
+            "دعم أجهزة العملاء والنسخ الاحتياطية والصلاحيات، مع توثيق تغييرات العمل وكتابة إرشادات للعملاء لتسهيل التسليم.",
+            "العمل على أدوات داخلية باستخدام JS/PHP/SQL، والمساعدة في مواقع SharePoint Online ومهام الإدارة/سير العمل الأساسية."
+            ]
+        }
+    ],
+    "skills": {
+        "os": ["Windows 10/11", "Windows Server (أساسيات)"],
+        "directoryIdentity": ["Active Directory", "Entra ID", "MFA"],
+        "microsoft365": ["Exchange Online", "SharePoint Online", "Teams"],
+        "enterpriseApps": ["ERP access support (account/roles)", "SaaS"],
+        "ticketing": ["Zendesk", "Jira", "ServiceNow (اطلاع)"],
+        "remoteSupport": ["NinjaOne", "Quick Assist"],
+        "mdm": ["Intune device compliance & profiles (اطلاع)"],
+        "networking": ["DNS/DHCP/VPN basics", "Print queues"],
+        "policiesDocs": ["Helpdesk SOPs", "KBs", "Onboarding guides"],
+        "metrics": ["SLAs", "KPIs", "Trend analysis & reporting"]
+    },
+    "education": [
+        {
+            "school": "British Columbia Institute of Technology (BCIT)",
+            "location": "Burnaby, BC",
+            "credential": "Bachelor of Technology in Technology Management",
+            "start": "2022-09",
+            "end": "2025-01"
+        },
+        {
+            "school": "British Columbia Institute of Technology (BCIT)",
+            "location": "Burnaby, BC",
+            "credential": "Diploma in Computer Information Technology",
+            "start": "2016-09",
+            "end": "2019-05"
+        }
+        ],
+        "certifications": [
+        { "name": "NinjaOne Administrator", "date": "2024-11" },
+        { "name": "AWS Cloud Technical Essentials", "date": "2024-05" }
+    ]
+  }

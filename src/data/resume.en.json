@@ -1,0 +1,88 @@
+{
+    "basics": {
+      "name": "Bakr Al-Humaimidi",
+      "location": "Vancouver, BC",
+      "email": "bakr.alhu@gmail.com",
+      "phone": "(604) 446-2882",
+      "website": "https://bakrtechworld.com",
+      "linkedin": "https://linkedin.com/in/bakralhumaimidi"
+    },
+    "summary": [
+        "IT System Administrator / Support Lead with 5+ years in helpdesk operations, Windows endpoint support, and Microsoft 365/Active Directory administration.",
+        "Known for steady queue leadership, clean documentation, and coaching peers.",
+        "Comfortable owning SLAs/KPIs, refining policies & procedures, and handling escalations while collaborating with infrastructure/app teams.",
+        "Experience with ticketing systems, remote support tools, MDM basics, onboarding/offboarding, and asset & license tracking."
+    ],
+    "experience": [
+        {
+            "company": "Stockhouse Publishing",
+            "location": "Vancouver, BC",
+            "title": "IT System Administrator / Operations Lead",
+            "start": "2024-03",
+            "end": "Present",
+            "bullets": [
+            "Day-to-day operations: Oversee helpdesk intake and triage, balance workload, and set expectations on SLA response/resolution while jumping in on complex incidents.",
+            "Coaching & quality: Run short huddles and shadowing sessions; review ticket notes and customer comms; publish KB/SOPs to lift consistency and reduce reopens.",
+            "Escalations: Act as first escalation for Windows, M365/AD, VPN, printing, and SaaS access issues; coordinate with infra/app owners for cross-team fixes.",
+            "Processes: Draft helpdesk policies, procedures, and best practices (intake templates, priority matrix, shift handoffs); tighten queue hygiene.",
+            "Reporting: Track KPIs (response, resolution, backlog, FCR) and summarize trends; recommend training and process tweaks based on patterns.",
+            "Lifecycle: Coordinate onboarding/offboarding (accounts, groups, MFA, devices), manage basic asset inventory & license allocation with finance/procurement.",
+            "Security & compliance: Apply baseline policies, MFA/Conditional Access, and data handling guidelines; ensure tickets respect approval paths."
+            ]
+        },
+        {
+            "company": "Asurion",
+            "location": "Vancouver, BC",
+            "title": "Senior Service Technician (mentor)",
+            "start": "2021-03",
+            "end": "2023-12",
+            "bullets": [
+            "Resolved advanced Windows/M365 issues; mentored junior techs on triage and documentation; helped stabilize SLA performance on high-volume days.",
+            "Authored quick runbooks for common incidents (Outlook/Teams/print/network) and delivered short user trainings to reduce repeat tickets."
+            ]
+        },
+        {
+            "company": "Omnify Digital",
+            "location": "Vancouver, BC",
+            "title": "IT Specialist / Web Developer",
+            "start": "2018-03",
+            "end": "2021-01",
+            "bullets": [
+            "Supported small business endpoints, backups, and permissions; maintained change notes and client-facing how-tos for a smoother handoff.",
+            "Worked with JS/PHP/SQL on internal tools; assisted with SharePoint Online sites and basic workflow/admin tasks."
+            ]
+        }
+    ],
+    "skills": {
+        "os": ["Windows 10/11", "Windows Server (basics)"],
+        "directoryIdentity": ["Active Directory", "Entra ID", "MFA"],
+        "microsoft365": ["Exchange Online", "SharePoint Online", "Teams"],
+        "enterpriseApps": ["ERP access support (account/roles)", "SaaS"],
+        "ticketing": ["Zendesk", "Jira", "ServiceNow (familiar)"],
+        "remoteSupport": ["NinjaOne", "Quick Assist"],
+        "mdm": ["Intune device compliance & profiles (familiar)"],
+        "networking": ["DNS/DHCP/VPN basics", "Print queues"],
+        "policiesDocs": ["Helpdesk SOPs", "KBs", "Onboarding guides"],
+        "metrics": ["SLAs", "KPIs", "Trend analysis & reporting"]
+    },
+    "education": [
+        {
+            "school": "British Columbia Institute of Technology (BCIT)",
+            "location": "Burnaby, BC",
+            "credential": "Bachelor of Technology in Technology Management",
+            "start": "2022-09",
+            "end": "2025-01"
+        },
+        {
+            "school": "British Columbia Institute of Technology (BCIT)",
+            "location": "Burnaby, BC",
+            "credential": "Diploma in Computer Information Technology",
+            "start": "2016-09",
+            "end": "2019-05"
+        }
+        ],
+        "certifications": [
+        { "name": "NinjaOne Administrator", "date": "2024-11" },
+        { "name": "AWS Cloud Technical Essentials", "date": "2024-05" }
+    ]
+  }

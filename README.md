@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Resume AI (Next.js + Tailwind + i18n + AI Search)
 
-## Getting Started
+Personal resume website built with:
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4 (CSS-first)
+- `next-intl` for English/Arabic (RTL support)
+- Light/Dark theme toggle (`next-themes`)
+- “Ask my resume” AI widget: grounded answers from resume JSON + pinned GitHub READMEs
+- OpenAI primary with Mistral fallback
+- GitHub data cached in Vercel KV (Upstash-backed)
 
-First, run the development server:
+## Local development
+
+Install and run:
 
 ```bash
+cd resume-ai
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+- `http://localhost:3000/en`
+- `http://localhost:3000/ar`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Resume content lives in:
+- `src/data/resume.en.json`
+- `src/data/resume.ar.json`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+Create `resume-ai/.env.local` (it is ignored by git) with:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+OPENAI_API_KEY=...
+MISTRAL_API_KEY=...
+GITHUB_TOKEN=...
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For Vercel KV / Upstash Redis (set in Vercel env vars):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+KV_REST_API_URL=...
+KV_REST_API_TOKEN=...
+```
 
-## Deploy on Vercel
+## AI search (high level)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The `/api/ask` endpoint:
+- Builds searchable snippets from resume JSON + GitHub pinned repo READMEs
+- Retrieves top matching snippets (with resume weighted higher than GitHub)
+- Sends only those snippets to the model with strict “use sources only” instructions
+- Returns `answer` + `sources` (the UI displays both)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+
+1) Push this repo to GitHub (secrets are not committed; `.env.local` is ignored by `.gitignore`).
+2) Import the repo in Vercel.
+3) Add environment variables in Vercel project settings:
+   - `OPENAI_API_KEY`, `MISTRAL_API_KEY`, `GITHUB_TOKEN`
+4) Add a Redis/KV integration (Upstash) so Vercel provides:
+   - `KV_REST_API_URL`, `KV_REST_API_TOKEN`
+5) Deploy.
+
+## Notes
+- The floating AI widget is in `src/components/AskMyResume.tsx`
+- API endpoint is `src/app/api/ask/route.ts`
+- GitHub fetching + caching is `src/lib/github.ts`
+

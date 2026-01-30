@@ -1,0 +1,37 @@
+{
+    "nav": {
+      "home": "Home",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "ai": {
+      "title": "Ask my resume",
+      "placeholder": "Ask a question about my experience, skills, or projects…",
+      "button": "Ask"
+    },
+    "sections": {
+      "summary": "Summary",
+      "experience": "Experience",
+      "highlights": "Selected Highlights",
+      "skills": "Technical Skills",
+      "education": "Education",
+      "certifications": "Certifications",
+      "softSkills": "Soft Skills"
+    },
+    "theme": {
+        "light": "Light",
+        "dark": "Dark"
+    },
+    "skillCategories": {
+      "os": "OS",
+      "directoryIdentity": "Directory / Identity",
+      "microsoft365": "Microsoft 365",
+      "enterpriseApps": "Enterprise Apps",
+      "ticketing": "Ticketing",
+      "remoteSupport": "Remote Support",
+      "mdm": "MDM",
+      "networking": "Networking",
+      "policiesDocs": "Policies / Docs",
+      "metrics": "Metrics"
+    }
+  }

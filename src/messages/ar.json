@@ -1,0 +1,37 @@
+{
+    "nav": {
+      "home": "الرئيسية",
+      "projects": "المشاريع",
+      "contact": "تواصل"
+    },
+    "ai": {
+      "title": "اسأل سيرتي الذاتية",
+      "placeholder": "اسأل سؤالاً عن خبرتي أو مهاراتي أو مشاريعي…",
+      "button": "اسأل"
+    },
+    "sections": {
+      "summary": "الملخص",
+      "experience": "الخبرة",
+      "highlights": "أبرز الإنجازات",
+      "skills": "المهارات التقنية",
+      "education": "التعليم",
+      "certifications": "الشهادات",
+      "softSkills": "المهارات الشخصية"
+    },
+    "theme": {
+        "light": "فاتح",
+        "dark": "داكن"
+    },
+    "skillCategories": {
+        "os": "نظام التشغيل",
+        "directoryIdentity": "الدليل / الهوية",
+        "microsoft365": "ميكروسوفت 365",
+        "enterpriseApps": "تطبيقات المؤسسة",
+        "ticketing": "التصفيح",
+        "remoteSupport": "الدعم المركزي",
+        "mdm": "MDM",
+        "networking": "الشبكة",
+        "policiesDocs": "السياسات / المستندات",
+        "metrics": "المقاييس"
+    }
+  }
